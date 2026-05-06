@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flooring Business Operations Guide — Estimating, Inventory & Tech That Works</title>
+<meta name="description" content="Practical guide for flooring contractors and distributors: how to fix estimating errors, manage warehouse inventory, build dealer portals, and pick the right software stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-cream: #F5F0E8;
+  --c-warm: #EDE6D8;
+  --c-white: #FFFFFF;
+  --c-ink: #1C1917;
+  --c-ink-soft: #57534E;
+  --c-ink-faint: #A8A29E;
+  --c-rust: #B45309;
+  --c-rust-light: #FEF3C7;
+  --c-teal: #115E59;
+  --c-teal-light: #CCFBF1;
+  --c-border: #D6D3CE;
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-body: 'Outfit', 'Segoe UI', sans-serif;
+  --f-mono: 'IBM Plex Mono', monospace;
+  --measure: 760px;
+  --gutter: clamp(1.2rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--f-body);
+  font-size: 1.05rem;
+  line-height: 1.74;
+  color: var(--c-ink);
+  background: var(--c-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === TOPBAR === */
+.topbar {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(245,240,232,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--c-border);
+  padding: 0.8rem var(--gutter);
+}
+.topbar-inner {
+  max-width: 1060px; margin: auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.topbar-brand {
+  font-family: var(--f-mono); font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.07em; color: var(--c-teal);
+  text-decoration: none; text-transform: uppercase;
+}
+.topbar-nav { display: flex; gap: 1.6rem; list-style: none; }
+.topbar-nav a {
+  font-size: 0.85rem; font-weight: 500; color: var(--c-ink-soft);
+  text-decoration: none; transition: color 0.2s;
+}
+.topbar-nav a:hover { color: var(--c-rust); }
+
+/* === HERO === */
+.hero {
+  max-width: 1060px; margin: 0 auto;
+  padding: 5rem var(--gutter) 3rem;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem;
+  align-items: center;
+}
+.hero h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.15;
+  color: var(--c-ink);
+}
+.hero h1 em {
+  font-style: normal; color: var(--c-rust);
+  text-decoration: underline; text-decoration-color: var(--c-rust-light);
+  text-underline-offset: 4px; text-decoration-thickness: 3px;
+}
+.hero .subtitle {
+  margin-top: 1rem; font-size: 1.1rem; color: var(--c-ink-soft);
+  max-width: 500px; line-height: 1.7;
+}
+.hero-card {
+  background: var(--c-teal); color: #fff; border-radius: 16px;
+  padding: 2rem; position: relative; overflow: hidden;
+}
+.hero-card::after {
+  content: ''; position: absolute; right: -30px; top: -30px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.hero-card .label {
+  font-family: var(--f-mono); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  opacity: 0.7; margin-bottom: 1.2rem;
+}
+.hero-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.hero-nums dt {
+  font-family: var(--f-display); font-size: 2rem;
+  font-weight: 700; color: var(--c-rust-light);
+}
+.hero-nums dd { font-size: 0.82rem; opacity: 0.8; margin: 0; }
+
+/* === PROSE === */
+.prose {
+  max-width: var(--measure); margin: 0 auto;
+  padding: 3rem var(--gutter) 5rem;
+}
+.prose p { margin-bottom: 1.15rem; }
+.prose a {
+  color: var(--c-teal); text-decoration: underline;
+  text-underline-offset: 3px; transition: color 0.2s;
+}
+.prose a:hover { color: var(--c-rust); }
+.prose h2 {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: 1.65rem; margin: 3.5rem 0 0.9rem;
+  color: var(--c-ink);
+}
+.prose h3 {
+  font-weight: 600; font-size: 1.1rem;
+  margin: 2rem 0 0.4rem; color: var(--c-ink);
+}
+
+/* byline */
+.byline {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.2rem 0; margin-bottom: 2.5rem;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+.byline-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--c-teal-light); display: flex;
+  align-items: center; justify-content: center;
+  font-family: var(--f-mono); font-size: 0.82rem;
+  font-weight: 500; color: var(--c-teal);
+}
+.byline-text { font-size: 0.86rem; line-height: 1.5; }
+.byline-text strong { color: var(--c-ink); }
+.byline-text span { color: var(--c-ink-soft); }
+
+/* callout box */
+.tip {
+  background: var(--c-rust-light); border-radius: 10px;
+  padding: 1.3rem 1.5rem; margin: 1.8rem 0;
+  font-size: 0.96rem; border-left: 4px solid var(--c-rust);
+}
+.tip strong { color: var(--c-rust); }
+
+.note {
+  background: var(--c-teal-light); border-radius: 10px;
+  padding: 1.3rem 1.5rem; margin: 1.8rem 0;
+  font-size: 0.96rem; border-left: 4px solid var(--c-teal);
+}
+.note strong { color: var(--c-teal); }
+
+/* comparison strip */
+.vs-strip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin: 2rem 0;
+}
+.vs-box {
+  background: var(--c-white); border: 1px solid var(--c-border);
+  border-radius: 12px; padding: 1.4rem;
+}
+.vs-box h4 {
+  font-family: var(--f-mono); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+.vs-box.good h4 { color: var(--c-teal); }
+.vs-box.bad h4 { color: var(--c-rust); }
+.vs-box p { font-size: 0.92rem; color: var(--c-ink-soft); margin: 0; }
+
+/* ordered steps */
+.steps { counter-reset: step; list-style: none; margin: 1.5rem 0 2rem; padding: 0; }
+.steps li {
+  counter-increment: step; padding: 0.6rem 0 0.6rem 2.8rem;
+  position: relative; font-size: 0.98rem;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0.55rem;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--c-teal); color: #fff;
+  font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* divider */
+.divider { border: none; height: 1px; background: var(--c-border); margin: 3rem 0; }
+
+/* bottom CTA */
+.cta-band {
+  background: var(--c-ink); color: #fff; text-align: center;
+  padding: 3.5rem var(--gutter);
+}
+.cta-band h2 {
+  font-family: var(--f-display); font-size: 1.5rem;
+  margin-bottom: 0.5rem; color: #fff;
+}
+.cta-band p {
+  color: rgba(255,255,255,0.7); max-width: 440px;
+  margin: 0 auto 1.4rem; font-size: 0.98rem;
+}
+.cta-btn {
+  display: inline-block; padding: 0.75rem 2rem;
+  background: var(--c-rust); color: #fff;
+  font-weight: 600; font-size: 0.93rem; border-radius: 8px;
+  text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+
+footer {
+  text-align: center; padding: 1.8rem var(--gutter);
+  font-size: 0.8rem; color: var(--c-ink-faint);
+  border-top: 1px solid var(--c-border);
+}
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+  .hero-card { order: -1; }
+  .vs-strip { grid-template-columns: 1fr; }
+  .topbar-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="topbar-brand">flooring ops</a>
+    <ul class="topbar-nav">
+      <li><a href="#estimating">Estimating</a></li>
+      <li><a href="#inventory">Inventory</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#mistakes">Mistakes</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Running a Flooring Business in 2026 Is an <em>Operations Problem</em></h1>
+    <p class="subtitle">A field-tested guide for contractors, distributors, and retailers who are tired of spreadsheets, lost orders, and estimating tools from 2011.</p>
+  </div>
+  <div class="hero-card">
+    <div class="label">Industry snapshot — NWFA / WFCA data, 2025</div>
+    <dl class="hero-nums">
+      <dt>23%</dt><dd>of flooring jobs have estimating errors that eat the margin</dd>
+      <dt>$4.7B</dt><dd>U.S. residential flooring market growth (2024–2028)</dd>
+      <dt>38%</dt><dd>of contractors still manage scheduling via text messages</dd>
+      <dt>2.4×</dt><dd>faster order processing with integrated dealer portals</dd>
+    </dl>
+  </div>
+</header>
+
+<main class="prose">
+
+  <div class="byline">
+    <div class="byline-avatar">RK</div>
+    <div class="byline-text">
+      <strong>Ryan Kowalski</strong><br>
+      <span>Updated May 2026 · 14 min read</span>
+    </div>
+  </div>
+
+  <p>I spent eleven years selling and installing hardwood and LVP before I moved to the operations side. So when I talk about the tech problems in flooring, I'm not speaking from a SaaS marketing playbook — I'm speaking from a warehouse floor in suburban Ohio where I once watched a crew tear out 800 sq ft of plank because someone measured the room in inches and entered the number in feet.</p>
+
+  <p>That $6,400 mistake didn't happen because the installer was careless. It happened because our estimating "system" was a PDF template, a pocket calculator and a lot of trust. And if you run a flooring business right now, some version of that story probably sounds familiar.</p>
+
+  <p>This guide covers the operational side — the stuff that happens between a customer saying "I want new floors" and the crew pulling out of the driveway. Estimating, inventory, scheduling, dealer relationships, and the question everyone eventually asks: should we build custom software or keep duct-taping what we have?</p>
+
+  <h2 id="estimating">Estimating: Where the Money Leaks</h2>
+
+  <p>Flooring estimation looks simple on the surface. Measure the room, pick a product, multiply by price per square foot, add waste factor and labor. But any contractor who's been around long enough knows that the "simple" version leaves out transitions, subfloor prep, stair nosing, odd angles, moisture testing, furniture moving charges, and disposal fees. Miss two or three of those on a mid-range residential job and you've just donated 12–15% of your margin.</p>
+
+  <p>The tools most people use haven't kept up. FloorRight and Measure Square handle takeoffs decently, but they're standalone. They don't feed into your CRM, your invoicing, or your production schedule. So the estimator builds a quote, exports a PDF, emails it, and then someone re-keys the data into QuickBooks. That second entry is where errors breed.</p>
+
+  <div class="tip">
+    <strong>Hard-won lesson:</strong> If your estimating tool can't push a finalized quote directly into your order management system with zero re-entry, you will lose money on data errors. Not might. Will. It's a question of how much and how soon somebody catches it.
+  </div>
+
+  <p>What actually fixes this? An estimation module that lives inside (or connects to) the same system that handles orders, scheduling and invoicing. Some companies buy off-the-shelf and customize. Others build it. The right choice depends on your volume. If you're running 50+ jobs a month across multiple crews, a generic tool with a Zapier integration probably won't cut it. You need something built around your specific workflow — and that means working with developers who understand flooring operations, not just web forms.</p>
+
+  <h2 id="inventory">Inventory and Warehouse: The Hidden Bottleneck</h2>
+
+  <p>Here's a stat that surprised me when I first saw it: flooring distributors carry an average of 14–18% more stock than they need at any given time. That's dead capital sitting on pallets. And the reason is almost always the same — nobody trusts the inventory numbers, so everyone over-orders "just in case."</p>
+
+  <p>The distrust isn't irrational. When your inventory lives in a spreadsheet that three people update at different times, it drifts. One person marks stock as "received" when the truck arrives. Another marks it when it's put away. A third checks it by walking the warehouse. By Thursday, the sheet says you have 220 cartons of a particular LVP and the warehouse has 188.</p>
+
+  <h3>What a real inventory system needs to do</h3>
+
+  <ol class="steps">
+    <li>Track stock at the carton or pallet level, not just SKU totals. A lot of return and damage issues come from not knowing <em>which</em> cartons moved, just that some did.</li>
+    <li>Connect to your purchasing system so reorder points are automatic. Manual reorder lists fail the week someone goes on vacation.</li>
+    <li>Give warehouse staff a mobile interface — phone or tablet — that works with a barcode scanner. Desktop-only inventory software in a warehouse is like a landline in a delivery truck.</li>
+    <li>Flag lot number mismatches. Mixing dye lots on a single job is a callback waiting to happen, and the customer will notice before the installer does.</li>
+  </ol>
+
+  <p>Some of this you can get from general warehouse management systems — Fishbowl, inFlow, Cin7. But flooring-specific needs (lot tracking, roll vs. plank vs. tile unit handling, moisture-class storage zones) usually require customization. And once you start customizing a generic platform beyond a certain point, you're paying for custom development anyway — just with more constraints.</p>
+
+  <h2 id="software">Choosing Software: Build, Buy, or Keep Patching?</h2>
+
+  <p>This is the question I get asked most. And I'll be honest — there's no universal answer. It depends on three things: how many jobs you run per month, how many people touch the data, and how much your workflow actually matches the assumptions baked into off-the-shelf tools.</p>
+
+  <div class="vs-strip">
+    <div class="vs-box good">
+      <h4>Off-the-shelf works when</h4>
+      <p>You're a single-location contractor doing under 40 jobs/month with a standard measure → quote → install → invoice flow. Your data lives in 2–3 tools max. Nobody needs unusual reports.</p>
+    </div>
+    <div class="vs-box bad">
+      <h4>Custom makes more sense when</h4>
+      <p>You're a multi-location distributor or retailer with dealer portals, complex pricing tiers, installer scheduling across crews, and compliance reporting. Or when you've already outgrown two "temporary" solutions.</p>
+    </div>
+  </div>
+
+  <p>If you lean toward custom, the single most important variable is picking a team that knows the industry. A general web agency will build you a nice-looking dashboard and a contact form — but they won't know that your pricing model changes depending on whether you're selling to a dealer vs. a homeowner, or that installer availability is a harder scheduling constraint than truck routing.</p>
+
+  <p>Look for a <a href="https://bitsorchestra.com/industries/flooring-software">flooring software development company</a> that can show you real projects — dealer portals, estimating calculators tied to product catalogs, B2B ordering systems for distributors. Ask them how they've handled lot tracking, waste factor calculations, or multi-warehouse visibility in previous builds. If those terms get blank stares, keep looking.</p>
+
+  <div class="note">
+    <strong>Red flag checklist when vetting a dev shop:</strong> They can't explain the difference between a B2B dealer portal and a consumer e-commerce site. They quote a fixed price before understanding your data model. They suggest WordPress for an application that requires login, roles, and live inventory data. Any one of these is enough to walk away.
+  </div>
+
+  <h2 id="mistakes">Five Mistakes I've Seen (and Made) Repeatedly</h2>
+
+  <h3>1. Treating the website and the operations system as separate projects</h3>
+  <p>Your website isn't a brochure — or at least it shouldn't be. For a distributor, the website is where dealers log in, check stock, place orders and track shipments. For a retailer, it's where homeowners browse products and request estimates. If the front-end site and the back-end operations run on different platforms that don't share data, you'll have people answering phones to confirm information that should be self-service.</p>
+
+  <h3>2. Ignoring the installer's perspective</h3>
+  <p>Most flooring software is designed for office staff. But the installer is the one who needs the job details, the product specs, the site access instructions, and the scope-change form. If your system doesn't have a stripped-down mobile view that works on a job site with spotty cell service, your installers will keep using group texts. And you'll keep losing context.</p>
+
+  <h3>3. Buying CRM before fixing data quality</h3>
+  <p>This is the same mistake nonprofits and every other industry make, and I've never met a sector immune to it. A CRM is only as useful as the data in it. If your contact list has 8,000 entries but 40% are outdated, duplicated, or missing key fields (like project history or preferred product lines), your new CRM will just make the mess searchable. Clean the data first. Then migrate.</p>
+
+  <h3>4. No feedback loop from installations to estimating</h3>
+  <p>When a job goes over budget, somebody needs to figure out why — and that information needs to flow back to the estimating team. Was the waste factor wrong? Did subfloor prep take longer than expected? Was there a product substitution that changed the labor time? Without a system that captures job-level cost data and makes it visible to estimators, you'll keep making the same pricing mistakes.</p>
+
+  <h3>5. Over-investing in features nobody uses</h3>
+  <p>I once worked at a company that paid $38,000 for a scheduling module with GPS-tracked routes, real-time ETAs, and automated customer notifications. Impressive on a demo. But our crews served a 25-mile radius, and customers were fine with a morning text. We used maybe 15% of what we paid for. Before approving any feature, ask the person who'll actually use it whether they need it — not the manager who thinks it sounds good.</p>
+
+  <hr class="divider">
+
+  <h2>Where to Start If You're Overwhelmed</h2>
+
+  <p>Pick one pain point. Not the biggest one — the most visible one. The thing that causes the most daily friction for the most people on your team. For most flooring businesses I've talked to, that's either estimating accuracy or inventory visibility. Fix that first, prove the ROI, and use it to build internal support for the next improvement.</p>
+
+  <p>Don't try to replace everything at once. I've watched two companies attempt full-stack replacements — ripping out every system and going live on a new platform on the same Monday. Both had months of chaos. The one that succeeded eventually had started over with a phased approach after week three. The other one went back to spreadsheets and is still there.</p>
+
+  <p>Small, connected wins beat one giant overhaul. And frankly, that's true whether you're in flooring or any other trade business. The technology is a tool. The operations thinking is what makes it work.</p>
+
+</main>
+
+<section class="cta-band">
+  <h2>Get the Ops Audit Template</h2>
+  <p>A free spreadsheet to map your current tools, find overlaps, and identify the one system change that'll save the most time.</p>
+  <a href="#" class="cta-btn">Download Free Template</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Flooring Ops Guide. Independent resource — not affiliated with any vendor or manufacturer.</p>
+</footer>
+
+</body>
+</html>
